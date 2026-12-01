@@ -53,7 +53,7 @@
 <ol>
 <li>Simple UV Mapping:
 <ol>
-<li>Go into edit mode/ Faces (3) in front view (+Y)
+<li>Go into edit mode - Faces (3) in front view (+Y)
 </li>
 <li>Select the face faces - make sure to deselect any in back
 </li>
@@ -78,7 +78,7 @@
 </ol>
 </li></ol><details class="accordion accordion--nested embed-accordion"><summary>Video 17: UV Map Material</summary><div class="accordion-body"><article class="embed-card"><h3 class="embed-title">Video 17: UV Map Material</h3><iframe allow="autoplay" allowfullscreen="" class="panopto-embed" loading="lazy" src="https://westminster.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=91fdb23f-6a2f-4c10-b8c6-b3b400a583ae&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all" title="Video 17: UV Map Material"></iframe><p><a href="https://westminster.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=91fdb23f-6a2f-4c10-b8c6-b3b400a583ae" rel="noopener noreferrer" target="_blank">Open source link</a></p></article></div></details></div></details><details class="accordion"><summary>Task 4 — Add the Image Texture in the Shader Editor</summary><div class="accordion-body media-stack"><ol><li>Add Texture in Shading Workspace
 <ol>
-<li>In the Shader Editor Window: (Shift+A) Add ? Texture ? Image Texture. Open your RGBA image.
+<li>In the Shader Editor Window: (Shift+A) Add / Texture / Image Texture. Open your RGBA image.
 <figure class="image-figure gyazo-inline">
 <a href="https://gyazo.com/2ac6139cc8ddf9164d438407eaa55ce2" rel="noopener noreferrer" target="_blank"><img alt="Gyazo preview" loading="lazy" src="https://i.gyazo.com/2ac6139cc8ddf9164d438407eaa55ce2.png"/></a>
 <figcaption class="image-caption">Gyazo preview (click image to expand).</figcaption>
@@ -92,33 +92,33 @@
 <li>Add nodes
 </li>
 </ol><ul>
-<li>Add ? Color ? MixRGB (this is your -Mix- node)
+<li>Add / Color / MixRGB (this is your -Mix- node)
 </li>
-<li>Add ? Texture ? Image Texture (use your PNG) - you already have this
+<li>Add / Texture / Image Texture (use your PNG) - you already have this
 </li>
-<li>Add ? Converter ? Math (set to Greater Than) only if you want a thresholded mix, otherwise you can use the Image Alpha directly
+<li>Add / Converter / Math (set to Greater Than) only if you want a thresholded mix, otherwise you can use the Image Alpha directly
 </li>
 </ul><ol>
 <li>Wire them exactly
 </li>
 </ol><ul>
-<li>Image Texture Color (yellow dot) ? MixRGB input B (right color socket on the Mix node)
+<li>Image Texture Color (yellow dot) / MixRGB input B (right color socket on the Mix node)
 </li>
-<li>MixRGB output ? Principled BSDF Base Color (the yellow/texture combined color)
+<li>MixRGB output / Principled BSDF Base Color (the yellow/texture combined color)
 </li>
 <li>If you want to use a threshold so anti-aliased edges are forced to on/off:
 <ul>
-<li>Image Texture Alpha ? Math (Greater Than) input "Value"
+<li>Image Texture Alpha / Math (Greater Than) input "Value"
 </li>
 <li>Set Math node "Threshold" (the value field) to 0.5 (or higher to remove fringe)
 </li>
-<li>Math output ? MixRGB Factor
+<li>Math output / MixRGB Factor
 </li>
 </ul>
 </li>
 <li>If you do NOT use the Greater Than, instead:
 <ul>
-<li>Image Texture Alpha ? MixRGB Factor (this produces soft blending where the PNG has semi-alpha)
+<li>Image Texture Alpha / MixRGB Factor (this produces soft blending where the PNG has semi-alpha)
 </li>
 </ul>
 </li>
@@ -128,7 +128,7 @@
 </ol><ul>
 <li>On the MixRGB node you will see two color swatches or two labeled sockets A and B (A on the left, B on the right). In your screenshot the swatches are small - click the small colored rectangle near the A label to open the color picker and choose your yellow (e.g. R:1.0, G:0.8, B:0.0).
 <ul>
-<li>If you don-t see the swatch, expand the node (hover right edge and drag) so the UI shows the color fields.
+<li>If you don't see the swatch, expand the node (hover right edge and drag) so the UI shows the color fields.
 </li>
 </ul>
 </li>
@@ -155,7 +155,7 @@
 <ol>
 <li>Mark seams where you would "cut" the mesh to lay it flat: natural breaks (back of shirt, underside of limbs, along a zipper).
 <ol>
-<li>Select edges (Shift-RMB) ? right-click ? Mark Seam.
+<li>Select edges (Shift-RMB)  / right-click / Mark Seam.
 </li>
 </ol>
 </li>
@@ -166,13 +166,13 @@
 </ol><aside class="note note--tip"><p><strong>Tip:</strong> seams on less-visible places make seams less noticeable.</p></aside><ol>
 <li>Unwrap Methods:
 <ol>
-<li>Unwrap (U ? Unwrap): best for organic meshes where seams are set.
+<li>Unwrap (U / Unwrap): best for organic meshes where seams are set.
 <ol>
-<li>Smart UV Project (U ? Smart UV Project): quick for mechanical/irregular meshes.
+<li>Smart UV Project (U / Smart UV Project): quick for mechanical/irregular meshes.
 <ol>
-<li>Project From View (U ? Project From View): good for planar surfaces or when matching camera view.
+<li>Project From View (U / Project From View): good for planar surfaces or when matching camera view.
 </li>
-<li>Cube/Cylinder/Sphere Projection: for primitive shapes.
+<li>Cube/Cylinder/Sphere Projection (U / Cube/Cylinder/Sphere Projection): for primitive shapes.
 </li>
 <li>Choose Unwrap after marking seams for best control.
 </li>
@@ -186,7 +186,7 @@
 </li>
 <li>Use G/R/S to move/rotate/scale islands.
 </li>
-<li>Pack islands: UV ? Pack Islands (or use optimize add-ons).
+<li>Pack islands: UV / Pack Islands (or use optimize add-ons).
 </li>
 <li>Pinning: If you want to preserve parts while re-unwrapping, select UV vertices and pin (P) then unwrap.
 </li>
@@ -198,7 +198,7 @@
 </li>
 <li>Add material, use Image Texture node with a checker image, or use Blender-s built-in checker overlay.
 </li>
-<li>Look for large stretched squares ? adjust seams or add more cuts/loops.
+<li>Look for large stretched squares / adjust seams or add more cuts/loops.
 </li>
 <li>Use conformal vs angle-based unwrapping in the Seam/Unwrap options for different distortion trade-offs.
 </li>
