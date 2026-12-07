@@ -86,66 +86,72 @@
 <p><a href="images/2ac6139cc8ddf9164d438407eaa55ce2.png" rel="noopener noreferrer" target="_blank">images/2ac6139cc8ddf9164d438407eaa55ce2.png</a></p>
 </li>
 </ol>
-</li></ol></div></details><details class="accordion"><summary>Task 5 — Configure the alpha mask and face-label shader</summary><div class="accordion-body media-stack"><ol><li>Apply alpha channel on material in Blender:
-</li></ol><ol><li>making PNG appear as a label on a surface with material showing through (recommended)
-</li></ol><p class="indent-level-2">The object remains opaque; the PNG-s transparent parts become yellow.</p><ol>
+</li></ol></div></details><details class="accordion"><summary>Task 5 — Configure the alpha mask and face-label shader</summary><div class="accordion-body media-stack"><h3>Apply alpha channel on material in Blender:</h3>
+<p>making PNG appear as a label on a surface with material showing through (recommended)</p>
+<p>The object remains opaque; the PNG-s transparent parts become yellow.</p>
+<ol>
 <li>Add nodes
-</li>
-</ol><ul>
+<ol>
 <li>Add / Color / MixRGB (this is your -Mix- node)
 </li>
 <li>Add / Texture / Image Texture (use your PNG) - you already have this
 </li>
-<li>Add / Converter / Math (set to Greater Than) only if you want a thresholded mix, otherwise you can use the Image Alpha directly
+<li>Add / Utilities / Math / Math(set to Greater Than) only if you want a thresholded mix, otherwise you can use the Image Alpha directly
 </li>
-</ul><ol>
+</ol>
+</li>
 <li>Wire them exactly
-</li>
-</ol><ul>
+<ol>
 <li>Image Texture Color (yellow dot) / MixRGB input B (right color socket on the Mix node)
 </li>
 <li>MixRGB output / Principled BSDF Base Color (the yellow/texture combined color)
 </li>
 <li>If you want to use a threshold so anti-aliased edges are forced to on/off:
-<ul>
+<ol>
 <li>Image Texture Alpha / Math (Greater Than) input "Value"
 </li>
 <li>Set Math node "Threshold" (the value field) to 0.5 (or higher to remove fringe)
 </li>
 <li>Math output / MixRGB Factor
 </li>
-</ul>
+</ol>
 </li>
 <li>If you do NOT use the Greater Than, instead:
-<ul>
+<ol>
 <li>Image Texture Alpha / MixRGB Factor (this produces soft blending where the PNG has semi-alpha)
 </li>
-</ul>
+</ol>
 </li>
-</ul><ol>
+</ol>
+</li>
 <li>Set the A color (the base yellow)
-</li>
-</ol><ul>
+<ol>
 <li>On the MixRGB node you will see two color swatches or two labeled sockets A and B (A on the left, B on the right). In your screenshot the swatches are small - click the small colored rectangle near the A label to open the color picker and choose your yellow (e.g. R:1.0, G:0.8, B:0.0).
-<ul>
+<ol>
 <li>If you don't see the swatch, expand the node (hover right edge and drag) so the UI shows the color fields.
 </li>
-</ul>
+</ol>
 </li>
 <li>Make sure A is the yellow color and B is the image color (connected).
 </li>
-</ul><aside class="note note--important"><p><strong>Important:</strong> remove any connection to Principled Alpha</p></aside><ul>
+</ol>
+</li>
+<li>Remove any connection to Principled Alpha
+<aside class="note note--important"><p><strong>Important:</strong> remove any connection to Principled Alpha</p></aside>
+<ol>
 <li>Do NOT connect Image Texture Alpha to Principled Alpha (that makes the object actually transparent). Disconnect that if present.
 </li>
 <li>Leave Principled Alpha at 1.000 (the default).
 </li>
-</ul><ol>
-<li>Material Settings
+</ol>
 </li>
-</ol><ul>
+<li>Material Settings
+<ol>
 <li>With this approach you can keep the material opaque. The Material Settings UI in 4.x changed; you do not need Alpha Clip here because you-re not making holes. Leave the Render Method as-is.
 </li>
-</ul><p class="indent-level-2">Result: opaque object, label shows on top, transparent PNG background becomes the yellow base.</p><figure class="image-figure gyazo-inline">
+</ol>
+</li>
+</ol><p class="indent-level-2">Result: opaque object, label shows on top, transparent PNG background becomes the yellow base.</p><figure class="image-figure gyazo-inline">
 <a href="images/36f2d00aec48d657d83492572427e207.png" rel="noopener noreferrer" target="_blank"><img alt="Gyazo preview" loading="lazy" src="images/36f2d00aec48d657d83492572427e207.png"/></a>
 <figcaption class="image-caption">Gyazo preview (click image to expand).</figcaption>
 </figure><p><a href="images/36f2d00aec48d657d83492572427e207.png" rel="noopener noreferrer" target="_blank">images/36f2d00aec48d657d83492572427e207.png</a></p><details class="accordion accordion--nested embed-accordion"><summary>Video 18: UV Map Material Shader</summary><div class="accordion-body"><article class="embed-card"><h3 class="embed-title">Video 18: UV Map Material Shader</h3><iframe allow="autoplay" allowfullscreen="" class="panopto-embed" loading="lazy" src="https://westminster.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=5ef92cff-d11f-4c6b-84b6-b3b400aa8002&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all" title="Video 18: UV Map Material Shader"></iframe><p><a href="https://westminster.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=5ef92cff-d11f-4c6b-84b6-b3b400aa8002" rel="noopener noreferrer" target="_blank">Open source link</a></p></article></div></details></div></details><details class="accordion"><summary>Task 6 — Additional UV mapping methods and reference links</summary><div class="accordion-body media-stack"><h3>More complex UV implementations below:</h3><ol>
