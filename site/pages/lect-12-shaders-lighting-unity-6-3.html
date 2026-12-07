@@ -15,13 +15,23 @@
 </head><body class="lecture-fullbleed"><div class="slideshow-container">
 <!-- Slide 1: Unity Lighting and Shaders — Unity 6.3 -->
 <div class="slide active"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Unity Lighting and Shaders — Unity 6.3</h2><div class="accordion-scroll">
-<details class="accordion" open><summary>Lecture Overview</summary><div class="accordion-body"><p>Unity 6000.3.19f1 • Universal Render Pipeline (URP). This lecture explains how lights illuminate a scene, how physically based materials respond, and how to choose efficient lighting for interactive 3D applications.</p><p>Learning outcomes: distinguish direct and indirect light; configure Realtime, Baked and Mixed lights; use URP Lit materials; understand lightmaps and probes; identify mobile/VR performance considerations.</p>
-</div></details>
-<details class="accordion"><summary>Check Smoothness on Imported Models</summary><div class="accordion-body"><p>Distinguish <strong>mesh smoothing</strong> (vertex normals and tangents) from <strong>material smoothness</strong> (surface reflection response). In the Model Import Settings, inspect Normals and Tangents. In a URP Lit material, adjust Smoothness separately.</p>
-</div></details>
-<details class="accordion"><summary>Three Light Modes — Not Three Types of GI</summary><div class="accordion-body"><ul><li><strong>Realtime:</strong> evaluates direct lighting dynamically.</li><li><strong>Baked:</strong> stores precomputed illumination for static geometry in lightmaps.</li><li><strong>Mixed:</strong> combines realtime and baked contributions, depending on the selected mixed-lighting mode.</li></ul><p>Global illumination (GI) describes indirect light bouncing between surfaces; it is a separate concept from a Light component's Mode.</p>
-</div></details>
-<details class="accordion"><summary>Related Tutorials</summary><div class="accordion-body"><p><a href="../index.html?page=pages/tut-12-urp-lighting-2026.html" target="_top">Tutorial 12: URP Lighting with Café Model</a></p><p><a href="../index.html?page=pages/tut-11-01-blender-materials-and-texturing.html" target="_top">Tutorial 11-01: Blender Materials and Texturing</a></p>
+<details class="accordion" open><summary>Lecture Overview</summary><div class="accordion-body">
+<div class="h3-detail">
+<h3>Overview and Learning Outcomes</h3>
+<p>Unity 6000.3.19f1 • Universal Render Pipeline (URP). This lecture explains how lights illuminate a scene, how physically based materials respond, and how to choose efficient lighting for interactive 3D applications.</p><p>Learning outcomes: distinguish direct and indirect light; configure Realtime, Baked and Mixed lights; use URP Lit materials; understand lightmaps and probes; identify mobile/VR performance considerations.</p>
+</div>
+<div class="h3-detail">
+<h3>Check Smoothness on Imported Models</h3>
+<p>Distinguish <strong>mesh smoothing</strong> (vertex normals and tangents) from <strong>material smoothness</strong> (surface reflection response). In the Model Import Settings, inspect Normals and Tangents. In a URP Lit material, adjust Smoothness separately.</p>
+</div>
+<div class="h3-detail">
+<h3>Three Light Modes — Not Three Types of GI</h3>
+<ul><li><strong>Realtime:</strong> evaluates direct lighting dynamically.</li><li><strong>Baked:</strong> stores precomputed illumination for static geometry in lightmaps.</li><li><strong>Mixed:</strong> combines realtime and baked contributions, depending on the selected mixed-lighting mode.</li></ul><p>Global illumination (GI) describes indirect light bouncing between surfaces; it is a separate concept from a Light component's Mode.</p>
+</div>
+<div class="h3-detail">
+<h3>Related Tutorials</h3>
+<p><a href="../index.html?page=pages/tut-12-urp-lighting-2026.html" target="_top">Tutorial 12: URP Lighting with Café Model</a></p><p><a href="../index.html?page=pages/tut-11-01-blender-materials-and-texturing.html" target="_top">Tutorial 11-01: Blender Materials and Texturing</a></p>
+</div>
 </div></details>
 </div></div><div class="slide-controls">
 <button class="slide-button" data-slide-step="-1" disabled> ← Previous</button>
@@ -30,21 +40,30 @@
 <div class="slide-counter"><span id="current-slide-1">1</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
 <!-- Slide 2: Realtime Lighting in a Scene -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Realtime Lighting in a Scene</h2><div class="accordion-scroll">
-<details class="accordion" open><summary>Direct Lighting</summary><div class="accordion-body"><p>Direct lighting travels from a light source to a surface without an intermediate bounce. A realtime light can react to movement, rotation, intensity and colour changes. Indirect fill can still come from ambient/environment lighting or previously baked data.</p><p>Shadows are not inherently black: ambient and indirect contributions can illuminate shadowed surfaces.</p>
-</div></details>
-<details class="accordion"><summary>Light Component Types</summary><div class="accordion-body"><ul><li><strong>Directional:</strong> parallel rays; orientation matters, position generally does not.</li><li><strong>Point:</strong> emits in all directions from a position.</li><li><strong>Spot:</strong> emits into a cone.</li><li><strong>Area:</strong> provides baked lighting in standard URP workflows; not a general-purpose realtime area-light substitute.</li></ul>
-</div></details>
-<details class="accordion"><summary>Other Illumination Sources</summary><div class="accordion-body"><p>Environment/ambient lighting, skyboxes, emissive surfaces, Light Probes and Reflection Probes complement explicit Light components. Emission makes a surface appear luminous but does not automatically illuminate surrounding geometry in realtime.</p>
-</div></details>
-<details class="accordion"><summary>New screenshot — Light Inspector</summary>
-  <div class="accordion-body"><p>Unity 6000.3 URP Light component showing Type, Mode, Intensity, Shadows and relevant settings.</p>
+<details class="accordion" open><summary>Realtime Lighting Concepts</summary><div class="accordion-body">
+<div class="h3-detail">
+<h3>Direct Lighting</h3>
+<p>Direct lighting travels from a light source to a surface without an intermediate bounce. A realtime light can react to movement, rotation, intensity and colour changes. Indirect fill can still come from ambient/environment lighting or previously baked data.</p><p>Shadows are not inherently black: ambient and indirect contributions can illuminate shadowed surfaces.</p>
+</div>
+<div class="h3-detail">
+<h3>Light Component Types</h3>
+<ul><li><strong>Directional:</strong> parallel rays; orientation matters, position generally does not.</li><li><strong>Point:</strong> emits in all directions from a position.</li><li><strong>Spot:</strong> emits into a cone.</li><li><strong>Area:</strong> provides baked lighting in standard URP workflows; not a general-purpose realtime area-light substitute.</li></ul>
+</div>
+<div class="h3-detail">
+<h3>Other Illumination Sources</h3>
+<p>Environment/ambient lighting, skyboxes, emissive surfaces, Light Probes and Reflection Probes complement explicit Light components. Emission makes a surface appear luminous but does not automatically illuminate surrounding geometry in realtime.</p>
+</div>
+<div class="h3-detail">
+<h3>New screenshot — Light Inspector</h3>
+<p>Unity 6000.3 URP Light component showing Type, Mode, Intensity, Shadows and relevant settings.</p>
 <!-- <div class="screenshot-placeholder"><strong>📷 NEW SCREENSHOT REQUIRED — UNITY 6000.3.19f1</strong><p>Light Inspector</p><p>Insert image here using the existing accordion image markup.</p></div>
 </div>
  -->
 <div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
   <img src="images/Screenshot 2026-12-01 173831.png" class="accordion-image" alt="new lighting settings" style="--accordion-image-width: 70%;">
 </div>
-</details>
+</div>
+</div></details>
 
 </div></div><div class="slide-controls">
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
@@ -53,17 +72,26 @@
 <div class="slide-counter"><span id="current-slide-2">2</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
 <!-- Slide 3: Baked Lighting and Global Illumination -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Baked Lighting and Global Illumination</h2><div class="accordion-scroll">
-<details class="accordion" open><summary>Indirect Illumination</summary><div class="accordion-body"><p>GI models light reflected from one surface onto another. Typical visible effects include colour bleeding and indirect fill. Soft shadows and bounced illumination are related visual phenomena but are not interchangeable.</p>
-</div></details>
-<details class="accordion"><summary>Baked Global Illumination</summary><div class="accordion-body"><p>The lightmapper calculates illumination ahead of runtime and stores the result in lightmaps for suitable static geometry. Baked lighting is efficient at runtime, but a baked lightmap does not update when a light or object moves.</p>
-</div></details>
-<details class="accordion"><summary>Progressive Lightmapping</summary><div class="accordion-body"><p>In Unity 6.3, teach the Progressive Lightmapper workflow for baked GI. Select an appropriate lightmapper in Lighting Settings, mark eligible Mesh Renderers as contributing to GI, ensure suitable lightmap UVs, then generate lighting.</p>
-</div></details>
-<details class="accordion"><summary>Historical example — Enlighten</summary><div class="accordion-body">
-  <p>Enlighten Realtime GI is included here only as historical context; it is <strong>not</strong> the primary workflow taught in this URP lecture.</p>
-<div class="screenshot-review"><strong>⚠ EXISTING SCREENSHOT — UPDATE REQUIRED</strong><p>Enlighten comparison — historical illustration. Retained in place for reference; replace with a Unity 6000.3.19f1 screenshot before publishing.</p></div>
+<details class="accordion" open><summary>Baked Lighting and GI Concepts</summary><div class="accordion-body">
+<div class="h3-detail">
+<h3>Indirect Illumination</h3>
+<p>GI models light reflected from one surface onto another. Typical visible effects include colour bleeding and indirect fill. Soft shadows and bounced illumination are related visual phenomena but are not interchangeable.</p>
+</div>
+<div class="h3-detail">
+<h3>Baked Global Illumination</h3>
+<p>The lightmapper calculates illumination ahead of runtime and stores the result in lightmaps for suitable static geometry. Baked lighting is efficient at runtime, but a baked lightmap does not update when a light or object moves.</p>
+</div>
+<div class="h3-detail">
+<h3>Progressive Lightmapping</h3>
+<p>In Unity 6.3, teach the Progressive Lightmapper workflow for baked GI. Select an appropriate lightmapper in Lighting Settings, mark eligible Mesh Renderers as contributing to GI, ensure suitable lightmap UVs, then generate lighting.</p>
+</div>
+<div class="h3-detail">
+<h3>Historical example — Enlighten</h3>
+<p>Enlighten Realtime GI is included here only as historical context; it is <strong>not</strong> the primary workflow taught in this URP lecture.</p>
+<!-- <div class="screenshot-review"><strong>⚠ EXISTING SCREENSHOT — UPDATE REQUIRED</strong><p>Enlighten comparison — historical illustration. Retained in place for reference; replace with a Unity 6000.3.19f1 screenshot before publishing.</p></div> -->
 <div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
   <img src="images/lect-12-shaders-lighting_slide11_image0.jpg" class="accordion-image" alt="Enlighten comparison — historical illustration (outdated screenshot)" style="--accordion-image-width: 70%;">
+</div>
 </div>
 </div></details>
 </div></div><div class="slide-controls">
@@ -73,13 +101,22 @@
 <div class="slide-counter"><span id="current-slide-3">3</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
 <!-- Slide 4: Global Illumination Concepts and Setup -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Global Illumination Concepts and Setup</h2><div class="accordion-scroll">
-<details class="accordion" open><summary>Direct vs Indirect Lighting</summary><div class="accordion-body"><p><strong>Direct:</strong> light travels from source to surface. <strong>Indirect:</strong> light has bounced from one or more surfaces. PBR governs material/light interaction; GI governs how indirect light is represented or approximated.</p>
-</div></details>
-<details class="accordion"><summary>Lightmaps, Light Probes and Reflection Probes</summary><div class="accordion-body"><ul><li><strong>Lightmaps:</strong> baked lighting on static geometry.</li><li><strong>Light Probes:</strong> sampled indirect illumination for objects not using baked lightmaps.</li><li><strong>Reflection Probes:</strong> environment reflections for reflective materials.</li></ul>
-</div></details>
-<details class="accordion"><summary>Practical URP Lighting Workflow</summary><div class="accordion-body"><p>Set up a URP scene; add a directional light and environment lighting; decide which objects are static; configure Realtime/Baked/Mixed lights; enable baked GI as required; generate lighting; evaluate quality and frame time.</p>
-</div></details>
-<details class="accordion"><summary>New screenshot — Lighting Settings Asset</summary><div class="accordion-body"><p>Capture the Lighting window and its assigned Lighting Settings Asset in Unity 6000.3.</p>
+<details class="accordion" open><summary>GI Concepts and Setup</summary><div class="accordion-body">
+<div class="h3-detail">
+<h3>Direct vs Indirect Lighting</h3>
+<p><strong>Direct:</strong> light travels from source to surface. <strong>Indirect:</strong> light has bounced from one or more surfaces. PBR governs material/light interaction; GI governs how indirect light is represented or approximated.</p>
+</div>
+<div class="h3-detail">
+<h3>Lightmaps, Light Probes and Reflection Probes</h3>
+<ul><li><strong>Lightmaps:</strong> baked lighting on static geometry.</li><li><strong>Light Probes:</strong> sampled indirect illumination for objects not using baked lightmaps.</li><li><strong>Reflection Probes:</strong> environment reflections for reflective materials.</li></ul>
+</div>
+<div class="h3-detail">
+<h3>Practical URP Lighting Workflow</h3>
+<p>Set up a URP scene; add a directional light and environment lighting; decide which objects are static; configure Realtime/Baked/Mixed lights; enable baked GI as required; generate lighting; evaluate quality and frame time.</p>
+</div>
+<div class="h3-detail">
+<h3>Lighting Settings Asset</h3>
+<p>Lighting window and its assigned Lighting Settings Asset in Unity 6000.3.</p>
 
 <!--   <div class="screenshot-placeholder">
   <strong>📷 NEW SCREENSHOT REQUIRED — UNITY 6000.3.19f1</strong>
@@ -89,7 +126,7 @@
 <div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
   <img src="images/Screenshot 2026-12-01 173140.png" class="accordion-image" alt="new lighting settings" style="--accordion-image-width: 70%;">
 </div>
-
+</div>
 </div></details>
 </div></div><div class="slide-controls">
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
