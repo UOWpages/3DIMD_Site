@@ -200,6 +200,24 @@
 <p>Legacy per-light <em>Important / Not Important</em> rendering modes belong to older Built-in Render Pipeline teaching. In URP, configure the Main Light and Additional Lights through the URP Asset and renderer settings.</p>
 </div>
 <div class="h3-detail">
+<h3>Per-Pixel and Per-Vertex Lighting</h3>
+<p>Per-pixel evaluation usually offers more accurate results than per-vertex evaluation but can cost more. In the URP Asset's Lighting section, the <strong>Main Light</strong> is set to <em>Per Pixel</em> with Cast Shadows enabled and a 4096 Shadow Resolution; <strong>Additional Lights</strong> are also <em>Per Pixel</em> (Per Vertex is the cheaper alternative) with a <strong>Per Object Limit</strong> of 8, their own Cast Shadows toggle, a 4096 Shadow Atlas with Low/Medium/High resolution tiers (128/256/512), and a Cookie Atlas for light cookies.</p>
+</div>
+<div class="h3-detail">
+<h3>Shadows</h3>
+<p>Shadow resolution, cascade count, shadow distance and the number of shadow-casting lights affect image quality and GPU workload. Test in the actual target build.</p>
+</div>
+</div></details>
+<details class="accordion"><summary>URP Fundamentals Concepts</summary><div class="accordion-body">
+<div class="h3-detail">
+<h3>What Is URP?</h3>
+<p>The Universal Render Pipeline is Unity's Scriptable Render Pipeline for scalable graphics across a range of hardware. A URP project uses URP assets, renderer settings and compatible shaders.</p>
+</div>
+<div class="h3-detail">
+<h3>Built-in vs URP</h3>
+<p>Built-in Standard materials and certain legacy shader features are not directly interchangeable with URP Lit. A scene may require material conversion and visual validation.</p>
+</div>
+<div class="h3-detail">
 <h3>The Default Render Pipeline Asset</h3>
 <p>Open <strong>Edit &gt; Project Settings &gt; Graphics</strong> to see <strong>Set Default Render Pipeline Asset</strong>: the URP Asset Unity uses when the active Quality Level has no Render Pipeline Asset assigned (in the screenshot, <em>URP-HighFidelity</em>). The URP template creates several pipeline assets in <strong>Assets/Settings</strong> (e.g., URP-Balanced, URP-HighFidelity), each paired with its own Renderer asset; Quality Levels in <strong>Project Settings &gt; Quality</strong> can override the default per tier.</p>
 </div>
@@ -208,13 +226,10 @@
 <p>Select a URP Asset in the Project window to edit it in the Inspector. The <strong>Rendering</strong> section holds the Renderer List (the Universal Renderer in use) and options such as Depth/Opaque Texture and Terrain Holes; the <strong>Quality</strong> section holds HDR, Anti Aliasing (MSAA 4x here), Render Scale and LOD Cross Fade; the <strong>Lighting</strong> and <strong>Shadows</strong> sections control how lights are evaluated and how shadow maps are allocated.</p>
 </div>
 <div class="h3-detail">
-<h3>Per-Pixel and Per-Vertex Lighting</h3>
-<p>Per-pixel evaluation usually offers more accurate results than per-vertex evaluation but can cost more. In the URP Asset's Lighting section, the <strong>Main Light</strong> is set to <em>Per Pixel</em> with Cast Shadows enabled and a 4096 Shadow Resolution; <strong>Additional Lights</strong> are also <em>Per Pixel</em> (Per Vertex is the cheaper alternative) with a <strong>Per Object Limit</strong> of 8, their own Cast Shadows toggle, a 4096 Shadow Atlas with Low/Medium/High resolution tiers (128/256/512), and a Cookie Atlas for light cookies.</p>
+<h3>Screenshot — URP Project Assets</h3>
+<p>Project's assigned render pipeline asset and the linked URP Renderer asset.</p>
 </div>
-<div class="h3-detail">
-<h3>Shadows</h3>
-<p>Shadow resolution, cascade count, shadow distance and the number of shadow-casting lights affect image quality and GPU workload. Test in the actual target build.</p>
-</div>
+<!-- <div class="screenshot-placeholder"><strong>📷 NEW SCREENSHOT REQUIRED — UNITY 6000.3.19f1</strong><p>URP Project Assets</p><p>Insert image here using the existing accordion image markup.</p></div> -->
 <div class="h3-detail">
 <h3>Screenshot — URP Asset and Default Render Pipeline</h3>
 <p>Unity 6000.3: the URP-HighFidelity asset Inspector (Rendering, Quality and Lighting sections with per-pixel Main and Additional Lights) alongside Project Settings &gt; Graphics showing the Default Render Pipeline assignment.</p>
@@ -228,7 +243,7 @@
 <img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
 <button class="slide-button" data-slide-step="1">Next → </button>
 <div class="slide-counter"><span id="current-slide-7">7</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
-<!-- Slide 7b: Global Volume and Post-Processing -->
+<!-- Slide 8: Global Volume and Post-Processing -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Global Volume and Post-Processing</h2><div class="accordion-scroll">
 <details class="accordion" open><summary>Volume and Post-Processing Concepts</summary><div class="accordion-body">
 <div class="h3-detail">
@@ -259,8 +274,8 @@
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
 <img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
 <button class="slide-button" data-slide-step="1">Next → </button>
-<div class="slide-counter"><span id="current-slide-7b">8</span> / <span id="total-slides">16</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
-<!-- Slide 8: Lighting and Material Properties -->
+<div class="slide-counter"><span id="current-slide-8">8</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
+<!-- Slide 9: Lighting and Material Properties -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Lighting and Material Properties</h2><div class="accordion-scroll">
 <details class="accordion" open><summary>Material and Lighting Concepts</summary><div class="accordion-body">
 <div class="h3-detail">
@@ -280,8 +295,8 @@
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
 <img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
 <button class="slide-button" data-slide-step="1">Next → </button>
-<div class="slide-counter"><span id="current-slide-8">8</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
-<!-- Slide 9: URP Lit and Physically Based Rendering -->
+<div class="slide-counter"><span id="current-slide-9">9</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
+<!-- Slide 10: URP Lit and Physically Based Rendering -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>URP Lit and Physically Based Rendering</h2><div class="accordion-scroll">
 <details class="accordion" open><summary>URP Lit and PBR Concepts</summary><div class="accordion-body">
 <div class="h3-detail">
@@ -293,17 +308,20 @@
 <ul><li>Base Map and Base Color</li><li>Metallic or Specular workflow</li><li>Smoothness</li><li>Normal Map and Occlusion Map</li><li>Emission</li><li>Surface Type, blending and Alpha Clipping</li></ul>
 </div>
 <div class="h3-detail">
-<h3>Screenshot — URP Lit Inspector</h3>
+<h3>URP Lit Inspector</h3>
 <p>URP Lit material Inspector showing Surface Options and Surface Inputs.</p>
 </div>
-<div class="screenshot-placeholder"><strong>📷 NEW SCREENSHOT REQUIRED — UNITY 6000.3.19f1</strong><p>URP Lit Inspector</p><p>Insert image here using the existing accordion image markup.</p></div>
-</div></details>
+<div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
+  <img src="images/Screenshot 2026-12-08 103407.png" class="accordion-image" alt="URP Lit Inspector" style="--accordion-image-width: 90%;">
+</div>
+<!-- <div class="screenshot-placeholder"><strong>📷 NEW SCREENSHOT REQUIRED — UNITY 6000.3.19f1</strong><p>URP Lit Inspector</p><p>Insert image here using the existing accordion image markup.</p></div>
+</div> --></details>
 </div></div><div class="slide-controls">
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
 <img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
 <button class="slide-button" data-slide-step="1">Next → </button>
-<div class="slide-counter"><span id="current-slide-9">9</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
-<!-- Slide 10: Metallic and Specular Workflows -->
+<div class="slide-counter"><span id="current-slide-10">10</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
+<!-- Slide 11: Metallic and Specular Workflows -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Metallic and Specular Workflows</h2><div class="accordion-scroll">
 <details class="accordion" open><summary>Metallic and Specular Concepts</summary><div class="accordion-body">
 <div class="h3-detail">
@@ -323,8 +341,8 @@
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
 <img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
 <button class="slide-button" data-slide-step="1">Next → </button>
-<div class="slide-counter"><span id="current-slide-10">10</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
-<!-- Slide 11: URP Lit Maps and Surface Options -->
+<div class="slide-counter"><span id="current-slide-11">11</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
+<!-- Slide 12: URP Lit Maps and Surface Options -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>URP Lit Maps and Surface Options</h2><div class="accordion-scroll">
 <details class="accordion" open><summary>Maps and Surface Options</summary><div class="accordion-body">
 <div class="h3-detail">
@@ -345,8 +363,8 @@
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
 <img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
 <button class="slide-button" data-slide-step="1">Next → </button>
-<div class="slide-counter"><span id="current-slide-11">11</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
-<!-- Slide 12: Lighting and Shader Learning Resources -->
+<div class="slide-counter"><span id="current-slide-12">12</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
+<!-- Slide 13: Lighting and Shader Learning Resources -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Lighting and Shader Learning Resources</h2><div class="accordion-scroll">
 <details class="accordion" open><summary>Resources, Exercise and Evidence</summary><div class="accordion-body">
 <div class="h3-detail">
@@ -361,28 +379,6 @@
 <h3>Suggested Evidence</h3>
 <p>Capture the Light Inspector, Lighting Settings, baked result and URP Lit material. Label each screenshot with the Unity Editor version.</p>
 </div>
-</div></details>
-</div></div><div class="slide-controls">
-<button class="slide-button" data-slide-step="-1"> ← Previous</button>
-<img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
-<button class="slide-button" data-slide-step="1">Next → </button>
-<div class="slide-counter"><span id="current-slide-12">12</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
-<!-- Slide 13: URP Fundamentals -->
-<div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>URP Fundamentals</h2><div class="accordion-scroll">
-<details class="accordion" open><summary>URP Fundamentals Concepts</summary><div class="accordion-body">
-<div class="h3-detail">
-<h3>What Is URP?</h3>
-<p>The Universal Render Pipeline is Unity's Scriptable Render Pipeline for scalable graphics across a range of hardware. A URP project uses URP assets, renderer settings and compatible shaders.</p>
-</div>
-<div class="h3-detail">
-<h3>Built-in vs URP</h3>
-<p>Built-in Standard materials and certain legacy shader features are not directly interchangeable with URP Lit. A scene may require material conversion and visual validation.</p>
-</div>
-<div class="h3-detail">
-<h3>Screenshot — URP Project Assets</h3>
-<p>Project's assigned render pipeline asset and the linked URP Renderer asset.</p>
-</div>
-<!-- <div class="screenshot-placeholder"><strong>📷 NEW SCREENSHOT REQUIRED — UNITY 6000.3.19f1</strong><p>URP Project Assets</p><p>Insert image here using the existing accordion image markup.</p></div> -->
 </div></details>
 </div></div><div class="slide-controls">
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
