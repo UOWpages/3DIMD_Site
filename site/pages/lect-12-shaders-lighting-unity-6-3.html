@@ -60,7 +60,7 @@
 </div>
  -->
 <div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
-  <img src="images/Screenshot 2026-12-01 173831.png" class="accordion-image" alt="new lighting settings" style="--accordion-image-width: 70%;">
+  <img src="images/Screenshot 2026-12-08 080615.png" class="accordion-image" alt="new lighting settings" style="--accordion-image-width: 70%;">
 </div>
 </div>
 </div></details>
@@ -183,6 +183,9 @@
 <h3>Reflection Probes</h3>
 <p>Reflection Probes provide local environment reflections. Their capture mode and update frequency have performance implications.</p>
 </div>
+<div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
+  <img src="images/Screenshot 2026-12-08 080912.png" class="accordion-image" alt="new lighting settings" style="--accordion-image-width: 70%;">
+</div>
 </div></details>
 </div></div><div class="slide-controls">
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
@@ -197,24 +200,66 @@
 <p>Legacy per-light <em>Important / Not Important</em> rendering modes belong to older Built-in Render Pipeline teaching. In URP, configure the Main Light and Additional Lights through the URP Asset and renderer settings.</p>
 </div>
 <div class="h3-detail">
+<h3>The Default Render Pipeline Asset</h3>
+<p>Open <strong>Edit &gt; Project Settings &gt; Graphics</strong> to see <strong>Set Default Render Pipeline Asset</strong>: the URP Asset Unity uses when the active Quality Level has no Render Pipeline Asset assigned (in the screenshot, <em>URP-HighFidelity</em>). The URP template creates several pipeline assets in <strong>Assets/Settings</strong> (e.g., URP-Balanced, URP-HighFidelity), each paired with its own Renderer asset; Quality Levels in <strong>Project Settings &gt; Quality</strong> can override the default per tier.</p>
+</div>
+<div class="h3-detail">
+<h3>Accessing the URP Asset Settings</h3>
+<p>Select a URP Asset in the Project window to edit it in the Inspector. The <strong>Rendering</strong> section holds the Renderer List (the Universal Renderer in use) and options such as Depth/Opaque Texture and Terrain Holes; the <strong>Quality</strong> section holds HDR, Anti Aliasing (MSAA 4x here), Render Scale and LOD Cross Fade; the <strong>Lighting</strong> and <strong>Shadows</strong> sections control how lights are evaluated and how shadow maps are allocated.</p>
+</div>
+<div class="h3-detail">
 <h3>Per-Pixel and Per-Vertex Lighting</h3>
-<p>Per-pixel evaluation usually offers more accurate results than per-vertex evaluation but can cost more. URP may provide additional-light evaluation options depending on configuration and renderer path.</p>
+<p>Per-pixel evaluation usually offers more accurate results than per-vertex evaluation but can cost more. In the URP Asset's Lighting section, the <strong>Main Light</strong> is set to <em>Per Pixel</em> with Cast Shadows enabled and a 4096 Shadow Resolution; <strong>Additional Lights</strong> are also <em>Per Pixel</em> (Per Vertex is the cheaper alternative) with a <strong>Per Object Limit</strong> of 8, their own Cast Shadows toggle, a 4096 Shadow Atlas with Low/Medium/High resolution tiers (128/256/512), and a Cookie Atlas for light cookies.</p>
 </div>
 <div class="h3-detail">
 <h3>Shadows</h3>
 <p>Shadow resolution, cascade count, shadow distance and the number of shadow-casting lights affect image quality and GPU workload. Test in the actual target build.</p>
 </div>
 <div class="h3-detail">
-<h3>Screenshot — URP Asset</h3>
-<p>URP Asset settings for Main Light, Additional Lights and Shadows.</p>
+<h3>Screenshot — URP Asset and Default Render Pipeline</h3>
+<p>Unity 6000.3: the URP-HighFidelity asset Inspector (Rendering, Quality and Lighting sections with per-pixel Main and Additional Lights) alongside Project Settings &gt; Graphics showing the Default Render Pipeline assignment.</p>
 </div>
-<div class="screenshot-placeholder"><strong>📷 NEW SCREENSHOT REQUIRED — UNITY 6000.3.19f1</strong><p>URP Asset</p><p>Insert image here using the existing accordion image markup.</p></div>
+<div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
+  <img src="images/lect-12-urp-asset-default-pipeline.png" class="accordion-image" alt="URP Asset Inspector with per-pixel lighting settings and Project Settings Graphics Default Render Pipeline" style="--accordion-image-width: 90%;">
+</div>
 </div></details>
 </div></div><div class="slide-controls">
 <button class="slide-button" data-slide-step="-1"> ← Previous</button>
 <img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
 <button class="slide-button" data-slide-step="1">Next → </button>
 <div class="slide-counter"><span id="current-slide-7">7</span> / <span id="total-slides">15</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
+<!-- Slide 7b: Global Volume and Post-Processing -->
+<div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Global Volume and Post-Processing</h2><div class="accordion-scroll">
+<details class="accordion" open><summary>Volume and Post-Processing Concepts</summary><div class="accordion-body">
+<div class="h3-detail">
+<h3>Global Volume in the Scene</h3>
+<p>URP scenes use a <strong>Global Volume</strong> GameObject (visible in the Hierarchy alongside the Main Camera and Directional Light) carrying a Volume component and a Volume Profile. A global volume applies its post-processing to the whole scene; additional local volumes can override it within their bounds.</p>
+</div>
+<div class="h3-detail">
+<h3>Default Volume Profile</h3>
+<p><strong>Edit &gt; Project Settings &gt; Graphics</strong> also holds a project-wide <strong>Default Volume Profile</strong> (DefaultVolumeProfile in the screenshot). As the Inspector note states, its values can be overridden by a Volume Profile assigned to the URP Asset and by Volumes inside scenes — a priority chain from project default, to pipeline asset, to scene volumes.</p>
+</div>
+<div class="h3-detail">
+<h3>Post-Processing Overrides</h3>
+<p>A Volume Profile is a list of <strong>overrides</strong>. The screenshot shows URP's built-in set: Bloom, Channel Mixer, Chromatic Aberration, Color Adjustments, Color Curves, Color Lookup, Depth Of Field, Film Grain, Lens Distortion, Lift Gamma Gain, Motion Blur, Panini Projection, Screen Space Lens Flare, Shadows Midtones Highlights, Split Toning, Tonemapping, Vignette and White Balance. Only properties whose checkboxes are ticked in an override take effect.</p>
+</div>
+<div class="h3-detail">
+<h3>Bloom Settings</h3>
+<p>The expanded <strong>Bloom</strong> override shows its key adjustments: <strong>Threshold</strong> (0.9 — minimum brightness before a pixel blooms), <strong>Intensity</strong> (strength of the effect; 0 here), <strong>Scatter</strong> (0.584 — how far the glow spreads), Tint, Clamp, High Quality Filtering and a Gaussian Filter, plus <strong>Lens Dirt</strong> texture/intensity for a smudged-lens look. Bloom works with HDR/emissive colours above the threshold — the basis of the glow in the Caf&#233; scene (Cafe_URP_Glow_01).</p>
+</div>
+<div class="h3-detail">
+<h3>Screenshot — Global Volume and Default Volume Profile</h3>
+<p>Unity 6000.3: Hierarchy with the Global Volume GameObject, Project Settings &gt; Graphics showing the Default Volume Profile with the Bloom override expanded, and the scene's Lighting window.</p>
+</div>
+<div class="accordion-images--horizontal" style="--accordion-images--horizontal-width: 100%;">
+  <img src="images/Screenshot 2026-12-08 081743.png" class="accordion-image" alt="Global Volume in hierarchy and Default Volume Profile post-processing overrides with Bloom settings" style="--accordion-image-width: 90%;">
+</div>
+</div></details>
+</div></div><div class="slide-controls">
+<button class="slide-button" data-slide-step="-1"> ← Previous</button>
+<img src="images/UOW_Logo_Length_Alpha.png" class="slide-logo" alt="University of Westminster">
+<button class="slide-button" data-slide-step="1">Next → </button>
+<div class="slide-counter"><span id="current-slide-7b">8</span> / <span id="total-slides">16</span></div></div><div class="keyboard-hint">Use <kbd>→</kbd> <kbd>←</kbd> or click buttons to navigate</div></div>
 <!-- Slide 8: Lighting and Material Properties -->
 <div class="slide"><div class="slide-title">3D Interactive Media Development</div><div class="slide-content slide-content-accordion"><h2>Lighting and Material Properties</h2><div class="accordion-scroll">
 <details class="accordion" open><summary>Material and Lighting Concepts</summary><div class="accordion-body">

@@ -6,3 +6,6 @@
 
 # Block local Node dependencies (if you install any later)
 node_modules/
+
+# Large download assets hosted as GitHub release assets (>100 MB push limit)
+site/pages/downloads/11/
